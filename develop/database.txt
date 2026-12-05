@@ -10848,13 +10848,13 @@ End_File
 
 ./CONV/AWGN/BPSK/Viterbi
 
-./CONV/AWGN/BPSK/Viterbi/CONV_N140_K64_Viterbi_p32.txt:
+./CONV/AWGN/BPSK/Viterbi/CONV_N140_K64_Viterbi_fast_p32.txt:
 
 Start_File
 
 [metadata]
-command=aff3ct -C CONV --enc-poly "{0171,0133}" --dec-type VITERBI -m 0 -M 5 -s 0.5 -K 64 -e 500
-title=CONV (140,64) Viterbi 32-bit
+command=aff3ct -C CONV --enc-poly "{0171,0133}" --dec-type VITERBI --dec-implem FAST -m 0 -M 5 -s 0.5 -K 64 -e 500
+title=CONV (140,64) Viterbi fast 32-bit
 
 [trace]
 # ----------------------------------------------------
@@ -10865,8 +10865,8 @@ title=CONV (140,64) Viterbi 32-bit
 #    ** Type                  = BFER
 #    ** Type of bits          = int32
 #    ** Type of reals         = float32
-#    ** Date (UTC)            = 2026-04-24 12:31:58
-#    ** Git version           = ON
+#    ** Date (UTC)            = 2026-12-05 13:20:26
+#    ** Git version           = v4.7.4-1-gviterbi
 #    ** Code type (C)         = CONV
 #    ** Noise range           = 0 -> 5 dB
 #    ** Noise type (E)        = EBN0
@@ -10897,7 +10897,7 @@ title=CONV (140,64) Viterbi 32-bit
 #    ** Polynomials           = {0171,0133}
 # * Decoder ---------------------------------------
 #    ** Type (D)              = VITERBI
-#    ** Implementation        = STD
+#    ** Implementation        = FAST
 #    ** Systematic            = no
 #    ** Polynomials           = {0171,0133}
 # * Modem -----------------------------------------
@@ -10918,7 +10918,7 @@ title=CONV (140,64) Viterbi 32-bit
 #    ** Show Sigma            = off
 #    ** Enabled               = yes
 #    ** Frequency (ms)        = 0
-#
+# 
 # The simulation is running...
 # ---------------------||--------------------------------------------------------||---------------------
 #  Signal Noise Ratio  ||    Bit Error Rate (BER) and Frame Error Rate (FER)     ||  Global throughput  
@@ -10928,17 +10928,399 @@ title=CONV (140,64) Viterbi 32-bit
 #     Es/N0 |    Eb/N0 ||        FRA |       BE |       FE |      BER |      FER ||  SIM_THR |    ET/RT 
 #      (dB) |     (dB) ||            |          |          |          |          ||   (Mb/s) | (hhmmss) 
 # ----------|----------||------------|----------|----------|----------|----------||----------|----------
-      -3.40 |     0.00 ||        970 |     9120 |      613 | 1.47e-01 | 6.32e-01 ||    3.951 | 00h00'00   
-      -2.90 |     0.50 ||       1165 |     6344 |      507 | 8.51e-02 | 4.35e-01 ||    3.914 | 00h00'00   
-      -2.40 |     1.00 ||       1897 |     5485 |      515 | 4.52e-02 | 2.71e-01 ||    4.751 | 00h00'00   
-      -1.90 |     1.50 ||       3261 |     4460 |      503 | 2.14e-02 | 1.54e-01 ||    4.691 | 00h00'00   
-      -1.40 |     2.00 ||       7321 |     4054 |      500 | 8.65e-03 | 6.83e-02 ||    5.093 | 00h00'00   
-      -0.90 |     2.50 ||      19137 |     3377 |      533 | 2.76e-03 | 2.79e-02 ||    5.402 | 00h00'00   
-      -0.40 |     3.00 ||      45687 |     2834 |      500 | 9.69e-04 | 1.09e-02 ||    5.463 | 00h00'00   
-       0.10 |     3.50 ||     179545 |     2430 |      500 | 2.11e-04 | 2.78e-03 ||    6.847 | 00h00'01   
-       0.60 |     4.00 ||     679692 |     2150 |      500 | 4.94e-05 | 7.36e-04 ||    7.644 | 00h00'05   
-       1.10 |     4.50 ||    3307530 |     2044 |      500 | 9.66e-06 | 1.51e-04 ||    8.388 | 00h00'25   
-       1.60 |     5.00 ||   16394727 |     1805 |      500 | 1.72e-06 | 3.05e-05 ||   10.099 | 00h01'43   
+      -3.40 |     0.00 ||        829 |     7703 |      518 | 1.45e-01 | 6.25e-01 ||  179.851 | 00h00'00   
+      -2.90 |     0.50 ||       1104 |     6446 |      509 | 9.12e-02 | 4.61e-01 ||  245.333 | 00h00'00   
+      -2.40 |     1.00 ||       1773 |     5101 |      506 | 4.50e-02 | 2.85e-01 ||  307.512 | 00h00'00   
+      -1.90 |     1.50 ||       3347 |     4437 |      503 | 2.07e-02 | 1.50e-01 ||  355.827 | 00h00'00   
+      -1.40 |     2.00 ||       6639 |     3835 |      500 | 9.03e-03 | 7.53e-02 ||  391.609 | 00h00'00   
+      -0.90 |     2.50 ||      18240 |     3249 |      500 | 2.78e-03 | 2.74e-02 ||  417.063 | 00h00'00   
+      -0.40 |     3.00 ||      48928 |     2762 |      500 | 8.82e-04 | 1.02e-02 ||  425.808 | 00h00'00   
+       0.10 |     3.50 ||     185856 |     2489 |      500 | 2.09e-04 | 2.69e-03 ||  432.868 | 00h00'00   
+       0.60 |     4.00 ||     713971 |     2091 |      500 | 4.58e-05 | 7.00e-04 ||  504.256 | 00h00'00   
+       1.10 |     4.50 ||    3222339 |     1937 |      500 | 9.39e-06 | 1.55e-04 ||  581.973 | 00h00'00   
+       1.60 |     5.00 ||   17638513 |     1854 |      500 | 1.64e-06 | 2.83e-05 ||  579.887 | 00h00'01   
+# End of the simulation.
+End_File
+
+./CONV/AWGN/BPSK/Viterbi/CONV_N140_K64_Viterbi_p32.txt:
+
+Start_File
+
+[metadata]
+command=aff3ct -C CONV --enc-poly "{0171,0133}" --dec-type VITERBI --dec-implem NAIVE -m 0 -M 5 -s 0.5 -K 64 -e 500
+title=CONV (140,64) Viterbi naive 32-bit
+
+[trace]
+# ----------------------------------------------------
+# ---- A FAST FORWARD ERROR CORRECTION TOOLBOX >> ----
+# ----------------------------------------------------
+# Parameters:
+# * Simulation ------------------------------------
+#    ** Type                  = BFER
+#    ** Type of bits          = int32
+#    ** Type of reals         = float32
+#    ** Date (UTC)            = 2026-12-05 13:19:55
+#    ** Git version           = v4.7.4-1-gviterbi
+#    ** Code type (C)         = CONV
+#    ** Noise range           = 0 -> 5 dB
+#    ** Noise type (E)        = EBN0
+#    ** Seed                  = 0
+#    ** Statistics            = off
+#    ** Debug mode            = off
+#    ** Inter frame level     = 1
+#    ** Multi-threading (t)   = 16 thread(s)
+#    ** Coset approach (c)    = no
+#    ** Coded monitoring      = no
+#    ** Bad frames tracking   = off
+#    ** Bad frames replay     = off
+#    ** Bit rate              = 0.457143 (16/35)
+# * Source ----------------------------------------
+#    ** Type                  = RAND
+#    ** Implementation        = STD
+#    ** Info. bits (K_info)   = 64
+# * Codec -----------------------------------------
+#    ** Type                  = CONV
+#    ** Info. bits (K)        = 64
+#    ** Codeword size (N_cw)  = 140
+#    ** Frame size (N)        = 140
+#    ** Code rate             = 0.457143 (16/35)
+# * Encoder ---------------------------------------
+#    ** Type                  = CONV
+#    ** Systematic            = no
+#    ** Tail length           = 12
+#    ** Polynomials           = {0171,0133}
+# * Decoder ---------------------------------------
+#    ** Type (D)              = VITERBI
+#    ** Implementation        = NAIVE
+#    ** Systematic            = no
+#    ** Polynomials           = {0171,0133}
+# * Modem -----------------------------------------
+#    ** Type                  = BPSK
+#    ** Implementation        = STD
+#    ** Bits per symbol       = 1
+#    ** Sigma square          = on
+# * Channel ---------------------------------------
+#    ** Type                  = AWGN
+#    ** Implementation        = STD
+#    ** Complex               = off
+#    ** Add users             = off
+# * Monitor ---------------------------------------
+#    ** Lazy reduction        = off
+#    ** Frame error count (e) = 500
+#    ** Compute mutual info   = no
+# * Terminal --------------------------------------
+#    ** Show Sigma            = off
+#    ** Enabled               = yes
+#    ** Frequency (ms)        = 0
+# 
+# The simulation is running...
+# ---------------------||--------------------------------------------------------||---------------------
+#  Signal Noise Ratio  ||    Bit Error Rate (BER) and Frame Error Rate (FER)     ||  Global throughput  
+#         (SNR)        ||                                                        ||  and elapsed time   
+# ---------------------||--------------------------------------------------------||---------------------
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+#     Es/N0 |    Eb/N0 ||        FRA |       BE |       FE |      BER |      FER ||  SIM_THR |    ET/RT 
+#      (dB) |     (dB) ||            |          |          |          |          ||   (Mb/s) | (hhmmss) 
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+      -3.40 |     0.00 ||        838 |     7611 |      520 | 1.42e-01 | 6.21e-01 ||   26.381 | 00h00'00   
+      -2.90 |     0.50 ||       1185 |     6529 |      507 | 8.61e-02 | 4.28e-01 ||   32.369 | 00h00'00   
+      -2.40 |     1.00 ||       1862 |     5356 |      504 | 4.49e-02 | 2.71e-01 ||   32.774 | 00h00'00   
+      -1.90 |     1.50 ||       3544 |     4359 |      502 | 1.92e-02 | 1.42e-01 ||   33.331 | 00h00'00   
+      -1.40 |     2.00 ||       7111 |     3923 |      500 | 8.62e-03 | 7.03e-02 ||   34.640 | 00h00'00   
+      -0.90 |     2.50 ||      17705 |     3205 |      500 | 2.83e-03 | 2.82e-02 ||   36.825 | 00h00'00   
+      -0.40 |     3.00 ||      51938 |     2806 |      501 | 8.44e-04 | 9.65e-03 ||   37.571 | 00h00'00   
+       0.10 |     3.50 ||     179580 |     2368 |      500 | 2.06e-04 | 2.78e-03 ||   43.859 | 00h00'00   
+       0.60 |     4.00 ||     673381 |     2205 |      500 | 5.12e-05 | 7.43e-04 ||   43.972 | 00h00'00   
+       1.10 |     4.50 ||    3281897 |     2045 |      500 | 9.74e-06 | 1.52e-04 ||   43.637 | 00h00'04   
+       1.60 |     5.00 ||   16685826 |     1803 |      500 | 1.69e-06 | 3.00e-05 ||   43.500 | 00h00'24   
+# End of the simulation.
+End_File
+
+./CONV/AWGN/BPSK/Viterbi/CONV_N4100_K2048_Viterbi_fast_p32.txt:
+
+Start_File
+
+[metadata]
+command=aff3ct -C CONV --enc-poly "{05,07}" --dec-type VITERBI --dec-implem FAST -m 2 -M 7 -s 0.5 -K 2048 -e 500
+info=BER union bound from the transfer function of the (5,7) code, T(D,N) = D^5 N / (1 - 2DN): A. J. Viterbi, 'Convolutional Codes and Their Performance in Communication Systems', IEEE Trans. Commun. Technol., vol. 19, no. 5, Oct. 1971 (the simulation meets the bound above 5 dB)
+title=CONV (4100,2048) Viterbi fast 32-bit
+
+[trace]
+# ----------------------------------------------------
+# ---- A FAST FORWARD ERROR CORRECTION TOOLBOX >> ----
+# ----------------------------------------------------
+# Parameters:
+# * Simulation ------------------------------------
+#    ** Type                  = BFER
+#    ** Type of bits          = int32
+#    ** Type of reals         = float32
+#    ** Date (UTC)            = 2026-12-05 13:20:42
+#    ** Git version           = v4.7.4-1-gviterbi
+#    ** Code type (C)         = CONV
+#    ** Noise range           = 2 -> 7 dB
+#    ** Noise type (E)        = EBN0
+#    ** Seed                  = 0
+#    ** Statistics            = off
+#    ** Debug mode            = off
+#    ** Inter frame level     = 1
+#    ** Multi-threading (t)   = 16 thread(s)
+#    ** Coset approach (c)    = no
+#    ** Coded monitoring      = no
+#    ** Bad frames tracking   = off
+#    ** Bad frames replay     = off
+#    ** Bit rate              = 0.499512 (512/1025)
+# * Source ----------------------------------------
+#    ** Type                  = RAND
+#    ** Implementation        = STD
+#    ** Info. bits (K_info)   = 2048
+# * Codec -----------------------------------------
+#    ** Type                  = CONV
+#    ** Info. bits (K)        = 2048
+#    ** Codeword size (N_cw)  = 4100
+#    ** Frame size (N)        = 4100
+#    ** Code rate             = 0.499512 (512/1025)
+# * Encoder ---------------------------------------
+#    ** Type                  = CONV
+#    ** Systematic            = no
+#    ** Tail length           = 4
+#    ** Polynomials           = {05,07}
+# * Decoder ---------------------------------------
+#    ** Type (D)              = VITERBI
+#    ** Implementation        = FAST
+#    ** Systematic            = no
+#    ** Polynomials           = {05,07}
+# * Modem -----------------------------------------
+#    ** Type                  = BPSK
+#    ** Implementation        = STD
+#    ** Bits per symbol       = 1
+#    ** Sigma square          = on
+# * Channel ---------------------------------------
+#    ** Type                  = AWGN
+#    ** Implementation        = STD
+#    ** Complex               = off
+#    ** Add users             = off
+# * Monitor ---------------------------------------
+#    ** Lazy reduction        = off
+#    ** Frame error count (e) = 500
+#    ** Compute mutual info   = no
+# * Terminal --------------------------------------
+#    ** Show Sigma            = off
+#    ** Enabled               = yes
+#    ** Frequency (ms)        = 0
+# 
+# The simulation is running...
+# ---------------------||--------------------------------------------------------||---------------------
+#  Signal Noise Ratio  ||    Bit Error Rate (BER) and Frame Error Rate (FER)     ||  Global throughput  
+#         (SNR)        ||                                                        ||  and elapsed time   
+# ---------------------||--------------------------------------------------------||---------------------
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+#     Es/N0 |    Eb/N0 ||        FRA |       BE |       FE |      BER |      FER ||  SIM_THR |    ET/RT 
+#      (dB) |     (dB) ||            |          |          |          |          ||   (Mb/s) | (hhmmss) 
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+      -1.01 |     2.00 ||        525 |    15449 |      525 | 1.44e-02 | 1.00e+00 ||  659.227 | 00h00'00   
+      -0.51 |     2.50 ||        524 |     8195 |      523 | 7.64e-03 | 9.98e-01 ||  672.823 | 00h00'00   
+      -0.01 |     3.00 ||        557 |     4071 |      526 | 3.57e-03 | 9.44e-01 ||  669.053 | 00h00'00   
+       0.49 |     3.50 ||        691 |     2231 |      524 | 1.58e-03 | 7.58e-01 ||  699.194 | 00h00'00   
+       0.99 |     4.00 ||        955 |     1342 |      513 | 6.86e-04 | 5.37e-01 ||  736.386 | 00h00'00   
+       1.49 |     4.50 ||       2050 |     1003 |      509 | 2.39e-04 | 2.48e-01 ||  747.845 | 00h00'00   
+       1.99 |     5.00 ||       4778 |      831 |      502 | 8.49e-05 | 1.05e-01 ||  749.490 | 00h00'00   
+       2.49 |     5.50 ||      13515 |      762 |      503 | 2.75e-05 | 3.72e-02 ||  787.917 | 00h00'00   
+       2.99 |     6.00 ||      46171 |      649 |      500 | 6.86e-06 | 1.08e-02 ||  859.027 | 00h00'00   
+       3.49 |     6.50 ||     160511 |      630 |      500 | 1.92e-06 | 3.12e-03 ||  882.926 | 00h00'00   
+       3.99 |     7.00 ||     722298 |      570 |      500 | 3.85e-07 | 6.92e-04 ||  882.501 | 00h00'01   
+# End of the simulation.
+End_File
+
+./CONV/AWGN/BPSK/Viterbi/CONV_N4108_K2048_Viterbi_fast_p16.txt:
+
+Start_File
+
+[metadata]
+command=aff3ct -C CONV --enc-poly "{0171,0133}" --dec-type VITERBI --dec-implem FAST -p 16 -m 1 -M 5 -s 0.5 -K 2048 -e 500
+url=https://ccsds.org/Pubs/130x1g3e1.pdf
+info=CCSDS 130.1-G-3 (June 2020), section 4.5, Figure 4-6 (page 4-7), 'Unquantized Soft Decision' curve (BER)
+title=CONV (4108,2048) Viterbi fast 16-bit
+
+[trace]
+# ----------------------------------------------------
+# ---- A FAST FORWARD ERROR CORRECTION TOOLBOX >> ----
+# ----------------------------------------------------
+# Parameters:
+# * Simulation ------------------------------------
+#    ** Type                  = BFER
+#    ** Type of bits          = int16
+#    ** Type of reals         = float32
+#    ** Type of quant. reals  = int16
+#    ** Date (UTC)            = 2026-12-05 13:20:35
+#    ** Git version           = v4.7.4-1-gviterbi
+#    ** Code type (C)         = CONV
+#    ** Noise range           = 1 -> 5 dB
+#    ** Noise type (E)        = EBN0
+#    ** Seed                  = 0
+#    ** Statistics            = off
+#    ** Debug mode            = off
+#    ** Inter frame level     = 1
+#    ** Multi-threading (t)   = 16 thread(s)
+#    ** Coset approach (c)    = no
+#    ** Coded monitoring      = no
+#    ** Bad frames tracking   = off
+#    ** Bad frames replay     = off
+#    ** Bit rate              = 0.498539 (512/1027)
+# * Source ----------------------------------------
+#    ** Type                  = RAND
+#    ** Implementation        = STD
+#    ** Info. bits (K_info)   = 2048
+# * Codec -----------------------------------------
+#    ** Type                  = CONV
+#    ** Info. bits (K)        = 2048
+#    ** Codeword size (N_cw)  = 4108
+#    ** Frame size (N)        = 4108
+#    ** Code rate             = 0.498539 (512/1027)
+# * Encoder ---------------------------------------
+#    ** Type                  = CONV
+#    ** Systematic            = no
+#    ** Tail length           = 12
+#    ** Polynomials           = {0171,0133}
+# * Decoder ---------------------------------------
+#    ** Type (D)              = VITERBI
+#    ** Implementation        = FAST
+#    ** Systematic            = no
+#    ** Polynomials           = {0171,0133}
+# * Modem -----------------------------------------
+#    ** Type                  = BPSK
+#    ** Implementation        = STD
+#    ** Bits per symbol       = 1
+#    ** Sigma square          = on
+# * Channel ---------------------------------------
+#    ** Type                  = AWGN
+#    ** Implementation        = STD
+#    ** Complex               = off
+#    ** Add users             = off
+# * Quantizer -------------------------------------
+#    ** Type                  = POW2
+#    ** Implementation        = STD
+#    ** Fixed-point config.   = {8, 3}
+# * Monitor ---------------------------------------
+#    ** Lazy reduction        = off
+#    ** Frame error count (e) = 500
+#    ** Compute mutual info   = no
+# * Terminal --------------------------------------
+#    ** Show Sigma            = off
+#    ** Enabled               = yes
+#    ** Frequency (ms)        = 0
+# 
+# The simulation is running...
+# ---------------------||--------------------------------------------------------||---------------------
+#  Signal Noise Ratio  ||    Bit Error Rate (BER) and Frame Error Rate (FER)     ||  Global throughput  
+#         (SNR)        ||                                                        ||  and elapsed time   
+# ---------------------||--------------------------------------------------------||---------------------
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+#     Es/N0 |    Eb/N0 ||        FRA |       BE |       FE |      BER |      FER ||  SIM_THR |    ET/RT 
+#      (dB) |     (dB) ||            |          |          |          |          ||   (Mb/s) | (hhmmss) 
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+      -2.02 |     1.00 ||        523 |    43939 |      523 | 4.10e-02 | 1.00e+00 ||  485.761 | 00h00'00   
+      -1.52 |     1.50 ||        540 |    17070 |      527 | 1.54e-02 | 9.76e-01 ||  497.043 | 00h00'00   
+      -1.02 |     2.00 ||        685 |     6990 |      517 | 4.98e-03 | 7.55e-01 ||  512.749 | 00h00'00   
+      -0.52 |     2.50 ||       1338 |     3863 |      511 | 1.41e-03 | 3.82e-01 ||  590.566 | 00h00'00   
+      -0.02 |     3.00 ||       3826 |     2922 |      504 | 3.73e-04 | 1.32e-01 ||  598.873 | 00h00'00   
+       0.48 |     3.50 ||      13524 |     2488 |      501 | 8.98e-05 | 3.70e-02 ||  626.604 | 00h00'00   
+       0.98 |     4.00 ||      64384 |     2183 |      500 | 1.66e-05 | 7.77e-03 ||  710.391 | 00h00'00   
+       1.48 |     4.50 ||     317441 |     2004 |      500 | 3.08e-06 | 1.58e-03 ||  726.667 | 00h00'00   
+       1.98 |     5.00 ||    2011896 |     1806 |      500 | 4.38e-07 | 2.49e-04 ||  729.792 | 00h00'05   
+# End of the simulation.
+End_File
+
+./CONV/AWGN/BPSK/Viterbi/CONV_N4108_K2048_Viterbi_fast_p32.txt:
+
+Start_File
+
+[metadata]
+command=aff3ct -C CONV --enc-poly "{0171,0133}" --dec-type VITERBI --dec-implem FAST -m 1 -M 5 -s 0.5 -K 2048 -e 500
+url=https://ccsds.org/Pubs/130x1g3e1.pdf
+info=CCSDS 130.1-G-3 (June 2020), section 4.5, Figure 4-6 (page 4-7), 'Unquantized Soft Decision' curve (BER)
+title=CONV (4108,2048) Viterbi fast 32-bit
+
+[trace]
+# ----------------------------------------------------
+# ---- A FAST FORWARD ERROR CORRECTION TOOLBOX >> ----
+# ----------------------------------------------------
+# Parameters:
+# * Simulation ------------------------------------
+#    ** Type                  = BFER
+#    ** Type of bits          = int32
+#    ** Type of reals         = float32
+#    ** Date (UTC)            = 2026-12-05 13:20:29
+#    ** Git version           = v4.7.4-1-gviterbi
+#    ** Code type (C)         = CONV
+#    ** Noise range           = 1 -> 5 dB
+#    ** Noise type (E)        = EBN0
+#    ** Seed                  = 0
+#    ** Statistics            = off
+#    ** Debug mode            = off
+#    ** Inter frame level     = 1
+#    ** Multi-threading (t)   = 16 thread(s)
+#    ** Coset approach (c)    = no
+#    ** Coded monitoring      = no
+#    ** Bad frames tracking   = off
+#    ** Bad frames replay     = off
+#    ** Bit rate              = 0.498539 (512/1027)
+# * Source ----------------------------------------
+#    ** Type                  = RAND
+#    ** Implementation        = STD
+#    ** Info. bits (K_info)   = 2048
+# * Codec -----------------------------------------
+#    ** Type                  = CONV
+#    ** Info. bits (K)        = 2048
+#    ** Codeword size (N_cw)  = 4108
+#    ** Frame size (N)        = 4108
+#    ** Code rate             = 0.498539 (512/1027)
+# * Encoder ---------------------------------------
+#    ** Type                  = CONV
+#    ** Systematic            = no
+#    ** Tail length           = 12
+#    ** Polynomials           = {0171,0133}
+# * Decoder ---------------------------------------
+#    ** Type (D)              = VITERBI
+#    ** Implementation        = FAST
+#    ** Systematic            = no
+#    ** Polynomials           = {0171,0133}
+# * Modem -----------------------------------------
+#    ** Type                  = BPSK
+#    ** Implementation        = STD
+#    ** Bits per symbol       = 1
+#    ** Sigma square          = on
+# * Channel ---------------------------------------
+#    ** Type                  = AWGN
+#    ** Implementation        = STD
+#    ** Complex               = off
+#    ** Add users             = off
+# * Monitor ---------------------------------------
+#    ** Lazy reduction        = off
+#    ** Frame error count (e) = 500
+#    ** Compute mutual info   = no
+# * Terminal --------------------------------------
+#    ** Show Sigma            = off
+#    ** Enabled               = yes
+#    ** Frequency (ms)        = 0
+# 
+# The simulation is running...
+# ---------------------||--------------------------------------------------------||---------------------
+#  Signal Noise Ratio  ||    Bit Error Rate (BER) and Frame Error Rate (FER)     ||  Global throughput  
+#         (SNR)        ||                                                        ||  and elapsed time   
+# ---------------------||--------------------------------------------------------||---------------------
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+#     Es/N0 |    Eb/N0 ||        FRA |       BE |       FE |      BER |      FER ||  SIM_THR |    ET/RT 
+#      (dB) |     (dB) ||            |          |          |          |          ||   (Mb/s) | (hhmmss) 
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+      -2.02 |     1.00 ||        516 |    40914 |      516 | 3.87e-02 | 1.00e+00 ||  533.721 | 00h00'00   
+      -1.52 |     1.50 ||        555 |    17615 |      535 | 1.55e-02 | 9.64e-01 ||  655.880 | 00h00'00   
+      -1.02 |     2.00 ||        665 |     6715 |      520 | 4.93e-03 | 7.82e-01 ||  658.569 | 00h00'00   
+      -0.52 |     2.50 ||       1344 |     4243 |      506 | 1.54e-03 | 3.76e-01 ||  711.243 | 00h00'00   
+      -0.02 |     3.00 ||       3846 |     2895 |      503 | 3.68e-04 | 1.31e-01 ||  722.492 | 00h00'00   
+       0.48 |     3.50 ||      14172 |     2312 |      501 | 7.97e-05 | 3.54e-02 ||  739.660 | 00h00'00   
+       0.98 |     4.00 ||      55454 |     2066 |      500 | 1.82e-05 | 9.02e-03 ||  757.233 | 00h00'00   
+       1.48 |     4.50 ||     320401 |     2035 |      500 | 3.10e-06 | 1.56e-03 ||  763.338 | 00h00'00   
+       1.98 |     5.00 ||    2097086 |     1829 |      500 | 4.26e-07 | 2.38e-04 ||  760.015 | 00h00'05   
 # End of the simulation.
 End_File
 
