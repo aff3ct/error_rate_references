@@ -1,0 +1,89 @@
+[metadata]
+command=aff3ct -C CONV --enc-poly "{05,07}" --dec-type VITERBI --dec-implem FAST -m 2 -M 7 -s 0.5 -K 2048 -e 500
+info=BER union bound from the transfer function of the (5,7) code, T(D,N) = D^5 N / (1 - 2DN): A. J. Viterbi, 'Convolutional Codes and Their Performance in Communication Systems', IEEE Trans. Commun. Technol., vol. 19, no. 5, Oct. 1971 (the simulation meets the bound above 5 dB)
+title=CONV (4100,2048) Viterbi fast 32-bit
+
+[trace]
+# ----------------------------------------------------
+# ---- A FAST FORWARD ERROR CORRECTION TOOLBOX >> ----
+# ----------------------------------------------------
+# Parameters:
+# * Simulation ------------------------------------
+#    ** Type                  = BFER
+#    ** Type of bits          = int32
+#    ** Type of reals         = float32
+#    ** Date (UTC)            = 2026-12-05 13:20:42
+#    ** Git version           = v4.7.4-1-gviterbi
+#    ** Code type (C)         = CONV
+#    ** Noise range           = 2 -> 7 dB
+#    ** Noise type (E)        = EBN0
+#    ** Seed                  = 0
+#    ** Statistics            = off
+#    ** Debug mode            = off
+#    ** Inter frame level     = 1
+#    ** Multi-threading (t)   = 16 thread(s)
+#    ** Coset approach (c)    = no
+#    ** Coded monitoring      = no
+#    ** Bad frames tracking   = off
+#    ** Bad frames replay     = off
+#    ** Bit rate              = 0.499512 (512/1025)
+# * Source ----------------------------------------
+#    ** Type                  = RAND
+#    ** Implementation        = STD
+#    ** Info. bits (K_info)   = 2048
+# * Codec -----------------------------------------
+#    ** Type                  = CONV
+#    ** Info. bits (K)        = 2048
+#    ** Codeword size (N_cw)  = 4100
+#    ** Frame size (N)        = 4100
+#    ** Code rate             = 0.499512 (512/1025)
+# * Encoder ---------------------------------------
+#    ** Type                  = CONV
+#    ** Systematic            = no
+#    ** Tail length           = 4
+#    ** Polynomials           = {05,07}
+# * Decoder ---------------------------------------
+#    ** Type (D)              = VITERBI
+#    ** Implementation        = FAST
+#    ** Systematic            = no
+#    ** Polynomials           = {05,07}
+# * Modem -----------------------------------------
+#    ** Type                  = BPSK
+#    ** Implementation        = STD
+#    ** Bits per symbol       = 1
+#    ** Sigma square          = on
+# * Channel ---------------------------------------
+#    ** Type                  = AWGN
+#    ** Implementation        = STD
+#    ** Complex               = off
+#    ** Add users             = off
+# * Monitor ---------------------------------------
+#    ** Lazy reduction        = off
+#    ** Frame error count (e) = 500
+#    ** Compute mutual info   = no
+# * Terminal --------------------------------------
+#    ** Show Sigma            = off
+#    ** Enabled               = yes
+#    ** Frequency (ms)        = 0
+# 
+# The simulation is running...
+# ---------------------||--------------------------------------------------------||---------------------
+#  Signal Noise Ratio  ||    Bit Error Rate (BER) and Frame Error Rate (FER)     ||  Global throughput  
+#         (SNR)        ||                                                        ||  and elapsed time   
+# ---------------------||--------------------------------------------------------||---------------------
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+#     Es/N0 |    Eb/N0 ||        FRA |       BE |       FE |      BER |      FER ||  SIM_THR |    ET/RT 
+#      (dB) |     (dB) ||            |          |          |          |          ||   (Mb/s) | (hhmmss) 
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+      -1.01 |     2.00 ||        525 |    15449 |      525 | 1.44e-02 | 1.00e+00 ||  659.227 | 00h00'00   
+      -0.51 |     2.50 ||        524 |     8195 |      523 | 7.64e-03 | 9.98e-01 ||  672.823 | 00h00'00   
+      -0.01 |     3.00 ||        557 |     4071 |      526 | 3.57e-03 | 9.44e-01 ||  669.053 | 00h00'00   
+       0.49 |     3.50 ||        691 |     2231 |      524 | 1.58e-03 | 7.58e-01 ||  699.194 | 00h00'00   
+       0.99 |     4.00 ||        955 |     1342 |      513 | 6.86e-04 | 5.37e-01 ||  736.386 | 00h00'00   
+       1.49 |     4.50 ||       2050 |     1003 |      509 | 2.39e-04 | 2.48e-01 ||  747.845 | 00h00'00   
+       1.99 |     5.00 ||       4778 |      831 |      502 | 8.49e-05 | 1.05e-01 ||  749.490 | 00h00'00   
+       2.49 |     5.50 ||      13515 |      762 |      503 | 2.75e-05 | 3.72e-02 ||  787.917 | 00h00'00   
+       2.99 |     6.00 ||      46171 |      649 |      500 | 6.86e-06 | 1.08e-02 ||  859.027 | 00h00'00   
+       3.49 |     6.50 ||     160511 |      630 |      500 | 1.92e-06 | 3.12e-03 ||  882.926 | 00h00'00   
+       3.99 |     7.00 ||     722298 |      570 |      500 | 3.85e-07 | 6.92e-04 ||  882.501 | 00h00'01   
+# End of the simulation.

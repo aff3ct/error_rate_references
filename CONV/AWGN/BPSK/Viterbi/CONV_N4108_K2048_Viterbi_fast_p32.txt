@@ -1,0 +1,88 @@
+[metadata]
+command=aff3ct -C CONV --enc-poly "{0171,0133}" --dec-type VITERBI --dec-implem FAST -m 1 -M 5 -s 0.5 -K 2048 -e 500
+url=https://ccsds.org/Pubs/130x1g3e1.pdf
+info=CCSDS 130.1-G-3 (June 2020), section 4.5, Figure 4-6 (page 4-7), 'Unquantized Soft Decision' curve (BER)
+title=CONV (4108,2048) Viterbi fast 32-bit
+
+[trace]
+# ----------------------------------------------------
+# ---- A FAST FORWARD ERROR CORRECTION TOOLBOX >> ----
+# ----------------------------------------------------
+# Parameters:
+# * Simulation ------------------------------------
+#    ** Type                  = BFER
+#    ** Type of bits          = int32
+#    ** Type of reals         = float32
+#    ** Date (UTC)            = 2026-12-05 13:20:29
+#    ** Git version           = v4.7.4-1-gviterbi
+#    ** Code type (C)         = CONV
+#    ** Noise range           = 1 -> 5 dB
+#    ** Noise type (E)        = EBN0
+#    ** Seed                  = 0
+#    ** Statistics            = off
+#    ** Debug mode            = off
+#    ** Inter frame level     = 1
+#    ** Multi-threading (t)   = 16 thread(s)
+#    ** Coset approach (c)    = no
+#    ** Coded monitoring      = no
+#    ** Bad frames tracking   = off
+#    ** Bad frames replay     = off
+#    ** Bit rate              = 0.498539 (512/1027)
+# * Source ----------------------------------------
+#    ** Type                  = RAND
+#    ** Implementation        = STD
+#    ** Info. bits (K_info)   = 2048
+# * Codec -----------------------------------------
+#    ** Type                  = CONV
+#    ** Info. bits (K)        = 2048
+#    ** Codeword size (N_cw)  = 4108
+#    ** Frame size (N)        = 4108
+#    ** Code rate             = 0.498539 (512/1027)
+# * Encoder ---------------------------------------
+#    ** Type                  = CONV
+#    ** Systematic            = no
+#    ** Tail length           = 12
+#    ** Polynomials           = {0171,0133}
+# * Decoder ---------------------------------------
+#    ** Type (D)              = VITERBI
+#    ** Implementation        = FAST
+#    ** Systematic            = no
+#    ** Polynomials           = {0171,0133}
+# * Modem -----------------------------------------
+#    ** Type                  = BPSK
+#    ** Implementation        = STD
+#    ** Bits per symbol       = 1
+#    ** Sigma square          = on
+# * Channel ---------------------------------------
+#    ** Type                  = AWGN
+#    ** Implementation        = STD
+#    ** Complex               = off
+#    ** Add users             = off
+# * Monitor ---------------------------------------
+#    ** Lazy reduction        = off
+#    ** Frame error count (e) = 500
+#    ** Compute mutual info   = no
+# * Terminal --------------------------------------
+#    ** Show Sigma            = off
+#    ** Enabled               = yes
+#    ** Frequency (ms)        = 0
+# 
+# The simulation is running...
+# ---------------------||--------------------------------------------------------||---------------------
+#  Signal Noise Ratio  ||    Bit Error Rate (BER) and Frame Error Rate (FER)     ||  Global throughput  
+#         (SNR)        ||                                                        ||  and elapsed time   
+# ---------------------||--------------------------------------------------------||---------------------
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+#     Es/N0 |    Eb/N0 ||        FRA |       BE |       FE |      BER |      FER ||  SIM_THR |    ET/RT 
+#      (dB) |     (dB) ||            |          |          |          |          ||   (Mb/s) | (hhmmss) 
+# ----------|----------||------------|----------|----------|----------|----------||----------|----------
+      -2.02 |     1.00 ||        516 |    40914 |      516 | 3.87e-02 | 1.00e+00 ||  533.721 | 00h00'00   
+      -1.52 |     1.50 ||        555 |    17615 |      535 | 1.55e-02 | 9.64e-01 ||  655.880 | 00h00'00   
+      -1.02 |     2.00 ||        665 |     6715 |      520 | 4.93e-03 | 7.82e-01 ||  658.569 | 00h00'00   
+      -0.52 |     2.50 ||       1344 |     4243 |      506 | 1.54e-03 | 3.76e-01 ||  711.243 | 00h00'00   
+      -0.02 |     3.00 ||       3846 |     2895 |      503 | 3.68e-04 | 1.31e-01 ||  722.492 | 00h00'00   
+       0.48 |     3.50 ||      14172 |     2312 |      501 | 7.97e-05 | 3.54e-02 ||  739.660 | 00h00'00   
+       0.98 |     4.00 ||      55454 |     2066 |      500 | 1.82e-05 | 9.02e-03 ||  757.233 | 00h00'00   
+       1.48 |     4.50 ||     320401 |     2035 |      500 | 3.10e-06 | 1.56e-03 ||  763.338 | 00h00'00   
+       1.98 |     5.00 ||    2097086 |     1829 |      500 | 4.26e-07 | 2.38e-04 ||  760.015 | 00h00'05   
+# End of the simulation.
